@@ -1,0 +1,34 @@
+import { BrowserRouter, Route, Routes } from "react-router-dom"
+import Home from "./pages/public"
+import PublicLayout from "./layout/public"
+import Books from "./pages/public/books"
+import Login from "./pages/auth/login"
+import Register from "./pages/auth/register"
+
+
+function App() {
+  
+
+  return (
+    <>
+      <BrowserRouter>
+        <Routes>
+          {/* PUBLIC */}
+          <Route element={<PublicLayout/>}> 
+            <Route index element={<Home/>} />
+            <Route path="books" element={<Books />} />
+          </Route> 
+
+          {/* AUTH */}
+          <Route path="login" element={<Login/>}/>
+          <Route path="register" element={<Register />}/>  
+
+          {/* ADMIN */}
+          <Route
+        </Routes>
+      </BrowserRouter>
+    </>
+  )
+}
+
+export default App

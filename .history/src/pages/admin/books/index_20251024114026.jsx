@@ -1,0 +1,1 @@
+Route::apiResource('/authors', AuthorController::class)->only(['store', 'update', 'destroy']);

@@ -1,0 +1,8 @@
+import API from "../_api"
+
+export const getBooks = async () => {
+  const { data } = await API.get("/books")
+  return data.data
+}
+
+export const createBook = async 
