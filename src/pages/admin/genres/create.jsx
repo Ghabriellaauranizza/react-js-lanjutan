@@ -53,12 +53,6 @@ export default function CreateGenre() {
               >
                 Save
               </button>
-              <button
-                type="reset"
-                className="text-gray-700 bg-white border border-gray-400 hover:bg-gray-200 hover:shadow-md hover:-translate-y-0.5 focus:ring-4 focus:outline-none focus:ring-gray-300 font-medium rounded-lg text-sm px-5 py-2.5 transition-all duration-200 ease-in-out"
-              >
-                Reset
-              </button>
             </div>
       </form>
     </section>

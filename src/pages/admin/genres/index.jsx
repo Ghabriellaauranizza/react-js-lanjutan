@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { getGenres } from "../../../_services/genres";
+import { deleteGenre, getGenres } from "../../../_services/genres";
 
 export default function AdminGenres() {
   // menyimpan data
@@ -24,6 +24,17 @@ export default function AdminGenres() {
     setOpenDropdownId(openDropdownId === id ? null : id)
   }
 
+
+  // delete data 
+    const handleDelete = async (id) => {
+      const confirmDelete = window.confirm("Are you sure you want to delete this book?");
+  
+      if (confirmDelete) {
+        await deleteGenre(id);
+        setGenres(genres.filter((genre) => genre.id !== id));
+      }
+    }
+    
   return (
     <>
       <section className="bg-gray-50 dark:bg-gray-900 p-3 sm:p-5">
@@ -145,7 +156,7 @@ export default function AdminGenres() {
                           >
                             <li>
                               <Link
-                                to={`/admin/books/edit/${genre.id}`}
+                                to={`/admin/genres/edit/${genre.id}`}
                                 className="block py-2 px-4 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
                               
                               >
@@ -155,7 +166,8 @@ export default function AdminGenres() {
                           </ul>
                           <div className="py-1">
                             <button 
-                            onClick={""}
+                            // menggunakan fungsi handleDelete
+                            onClick={() => handleDelete(genre.id)}
                             className="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white">
                               Delete
                             </button>

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { getAuthors } from "../../../_services/authors";
+import { deleteAuthor, getAuthors } from "../../../_services/authors";
 
 export default function AdminAuthors() {
   // menyimpan data
@@ -23,6 +23,16 @@ export default function AdminAuthors() {
   const toggleDropdown = (id) => {
     setOpenDropdownId(openDropdownId === id ? null : id)
   }
+  
+  // delete data 
+      const handleDelete = async (id) => {
+        const confirmDelete = window.confirm("Are you sure you want to delete this book?");
+    
+        if (confirmDelete) {
+          await deleteAuthor(id);
+          setAuthors(authors.filter((author) => author.id !== id));
+        }
+      }
 
   return (
     <>
@@ -142,7 +152,7 @@ export default function AdminAuthors() {
                           >
                             <li>
                               <Link
-                                to={`/admin/books/edit/${author.id}`}
+                                to={`/admin/authors/edit/${author.id}`}
                                 className="block py-2 px-4 hover:bg-gray-100 dark:hover:bg-gray-600 dark:hover:text-white"
                               
                               >
@@ -152,7 +162,8 @@ export default function AdminAuthors() {
                           </ul>
                           <div className="py-1">
                             <button 
-                            onClick={""}
+                            // menggunakan fungsi handleDelete
+                            onClick={() => handleDelete(author.id)}
                             className="block py-2 px-4 text-sm text-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 dark:text-gray-200 dark:hover:text-white">
                               Delete
                             </button>
