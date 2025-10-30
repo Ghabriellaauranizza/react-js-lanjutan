@@ -7,7 +7,12 @@ export const getGenres = async () => {
 
 export const createGenre = async (data) => {
   try {
-    const response = await API.post("/genres", data); 
+    const response = await API.post("/genres", data, {
+      // untuk token
+      headers: {
+        "Authorization": `Bearer ${localStorage.getItem("token")}`,
+      }
+    }); 
     return response.data;
   } catch (error) {
     console.error(error);

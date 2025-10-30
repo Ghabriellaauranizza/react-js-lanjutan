@@ -1,11 +1,16 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
 import { showBook } from "../../../_services/books";
+import { useNavigate, useParams } from "react-router-dom";
 import { bookImageStorage } from "../../../_api";
+import { createTransaction } from "../../../_services/transactions";
 
 export default function ShowBook() {
   const { id } = useParams();
   const [book, setBook] = useState({});
+  const [quantity, setQuantity] = useState(1);
+
+  const navigate = useNavigate();
+  const accessToken = localStorage.getItem("accessToken");
 
   useEffect(() => {
     const fetchData = async () => {
@@ -17,6 +22,31 @@ export default function ShowBook() {
     fetchData();
   }, [id]);
 
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    if (!accessToken) {
+      navigate("/login");
+      return;
+    }
+
+    try {
+      const payload = {
+        book_id: id,
+        quantity: quantity,
+      }
+
+      await createTransaction(payload);
+      alert ("Pembelian Berhasil!")
+    } catch(error) {
+      console.log(error);
+      throw error
+    }
+  }
+
+  console.log(quantity);
+  
+
   return (
     <>
       <section className="py-8 bg-white md:py-16 dark:bg-gray-900 antialiased">
@@ -25,21 +55,18 @@ export default function ShowBook() {
             <div className="shrink-0 max-w-md lg:max-w-lg mx-auto">
               <img
                 className="mx-auto h-full"
-                // 
                 src={`${bookImageStorage}/books/${book.cover_photo}`}
-                alt=""
+                alt={book.name}
               />
             </div>
 
             <div className="mt-6 sm:mt-8 lg:mt-0">
               <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-white">
-                {/*  */}
                 {book.name}
               </h1>
               <div className="mt-4 sm:items-center sm:gap-4 sm:flex">
                 <p className="text-2xl font-extrabold text-gray-900 sm:text-3xl dark:text-white">
-                  {/*  */}
-                  Rp{book?.price}
+                  Rp{book.price}
                 </p>
 
                 <div className="flex items-center gap-2 mt-2 sm:mt-0">
@@ -113,37 +140,38 @@ export default function ShowBook() {
               </div>
 
               <div className="mt-6 sm:gap-4 sm:items-center sm:flex sm:mt-8">
-                <a
-                  href="#"
-                  title=""
-                  class="text-white mt-4 sm:mt-0 bg-indigo-700 hover:bg-indigo-800 focus:ring-4 focus:ring-indigo-300 font-medium rounded-lg text-sm px-5 py-2.5 dark:bg-indigo-600 dark:hover:bg-indigo-700 focus:outline-none dark:focus:ring-indigo-800 flex items-center justify-center"
-                  role="button"
-                >
-                  <svg
-                    class="w-5 h-5 -ms-2 me-2"
-                    aria-hidden="true"
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="24"
-                    height="24"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      stroke="currentColor"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      stroke-width="2"
-                      d="M4 4h1.5L8 16m0 0h8m-8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm.75-3H7.5M11 7H6.312M17 4v6m-3-3h6"
+                <form onSubmit={handleSubmit} className="mt-6 sm:mt-8 space-y-4">
+                  <div>
+                    <label
+                      htmlFor="quantity"
+                      className="block text-sm font-medium text-gray-700 dark:text-white"
+                    >
+                      Jumlah
+                    </label>
+                    <input
+                      type="number"
+                      id="quantity"
+                      name="quantity"
+                      value={quantity}
+                      min={1}
+                      onChange={(e) => setQuantity(e.target.value)}
+                      className="mt-1 block w-24 px-3 py-2 border border-gray-300 rounded-md shadow-sm dark:bg-dray-800 dark:border-gray-600 dark:text-white focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
                     />
-                  </svg>
-                  Add to cart
-                </a>
+                  </div>
+
+                  <button
+                    type="submit"
+                    role="button"
+                    className="group relative inline-flex items-center justify-center w-full sm:w-auto overflow-hidden rounded-xl bg-gradient-to-r from-red-600 via-red-700 to-red-800 px-6 py-3 text-sm font-semibold text-white shadow-md transition-all duration-300 ease-out hover:scale-105 hover:shadow-lg focus:outline-none focus:ring-4 focus:ring-red-300 dark:focus:ring-red-800"
+                  >
+                    Buy Now!
+                  </button>
+                </form>
               </div>
 
               <hr className="my-6 md:my-8 border-gray-200 dark:border-gray-800" />
 
               <p class="mb-6 text-gray-500 dark:text-gray-400">
-                {/*  */}
                 {book.description}
               </p>
             </div>

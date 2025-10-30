@@ -16,6 +16,8 @@ import BookEdit from "./pages/admin/books/edit"
 import ShowBook from "./pages/public/books/show"
 import GenreEdit from "./pages/admin/genres/edit"
 import AuthorEdit from "./pages/admin/authors/edit"
+import AdminUsers from "./pages/admin/users"
+
 
 
 function App() {
@@ -59,6 +61,14 @@ function App() {
                 <Route path="create" element={<CreateAuthor />}/>
                 <Route path="edit/:id" element={<AuthorEdit />}/>
              </Route> 
+
+             <Route path="users">
+                <Route index element={<AdminUsers/>}/>
+                {/* <Route path="create" element={<CreateUser />}/>
+                <Route path="edit/:id" element={<UserEdit />}/> */}
+             </Route> 
+
+             
           </Route>
 
         </Routes>

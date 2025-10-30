@@ -1,0 +1,23 @@
+
+export default function Dashboard() {
+
+
+    return (
+      <>
+        <div className="p-5">
+          <h1 className="text-2xl font-bold mb-5">Dashboard Admin</h1>
+          <div className="grid grid-cols-3 gap-5 mb-10">
+            <div className="p-5 bg-green-100 rounded">
+              Total Books:
+            </div>
+            <div className="p-5 bg-blue-100 rounded">
+              Total Transactions: 
+            </div>
+            <div className="p-5 bg-yellow-100 rounded">
+              Total Users: 
+            </div>
+      
+      </>
+    );
+  };
+

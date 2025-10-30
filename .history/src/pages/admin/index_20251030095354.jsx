@@ -1,0 +1,37 @@
+import { useEffect, useState } from "react";
+
+
+export default function Dashboard() {
+  const [stats, setStats] = useState({
+    totalBooks: 0,
+    totalTransactions: 0,
+    totalUsers: 0,
+  });
+
+  useEffect (() => {
+    const fetchStats = async () => {
+
+      setStats({
+        totalBooks: 120,
+        totalTransactions: 350,
+        totalUsers: 75,
+      })
+    };
+    fetchStats();
+  }, []);
+
+
+  return (
+    <>
+      <div className="p-5">
+        <h1 className="text-2xl font-bold mb-5">Dashboard Admin</h1>
+        <div className="grid grid-cols-3 gap-5 mb-10">
+          <div className="p-5 bg-green-100 rounded">Total Books:</div>
+          <div className="p-5 bg-blue-100 rounded">Total Transactions:</div>
+          <div className="p-5 bg-yellow-100 rounded">Total Users:</div>
+        </div>
+        {/* <GenreRecommendation /> */}
+      </div>
+    </>
+  );
+}

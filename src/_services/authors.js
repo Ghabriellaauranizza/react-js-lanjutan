@@ -7,7 +7,12 @@ export const getAuthors = async () => {
 
 export const createAuthors = async (data) => {
   try {
-    const response = await API.post("/authors", data);
+    const response = await API.post("/authors", data, {
+      // untuk token
+      headers: {
+        "Authorization": `Bearer ${localStorage.getItem("token")}`,
+      }
+    });
     return response.data;
   } catch (error) {
     console.error("Error creating author:", error);
